@@ -230,6 +230,18 @@ void enterResult(struct Node *root) {
                 strcpy(parent->team2, match->winner);
         }
     }
+    if (match->matchID == 2 || match->matchID == 3)
+{
+    struct Node *finalMatch = findMatch(root, 1);
+
+    if (match->matchID == 2)
+        strcpy(finalMatch->team1, match->winner);
+
+    else
+        strcpy(finalMatch->team2, match->winner);
+
+    printf("Winner successfully advanced to Final!\n");
+}
 }
 
 void displayWinner(struct Node *root) {
